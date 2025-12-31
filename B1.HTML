@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Cây thông trang trí</title>
+<style>
+  body {
+    margin: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  canvas {
+    background: black;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="tree" width="600" height="600"></canvas>
+
+<script>
+const c = document.getElementById("tree");
+const ctx = c.getContext("2d");
+
+function triangle(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x - w / 2, y + h);
+  ctx.lineTo(x + w / 2, y + h);
+  ctx.closePath();
+  ctx.fill();
+}
+
+// Tán cây
+triangle(300, 120, 260, 180, "#2aff00");
+triangle(300, 170, 220, 160, "#1ecc00");
+triangle(300, 220, 180, 140, "#169900");
+
+// Thân cây
+ctx.fillStyle = "#6b3e1e";
+ctx.fillRect(275, 360, 50, 80);
+
+// Ngôi sao
+ctx.fillStyle = "gold";
+ctx.beginPath();
+ctx.arc(300, 105, 12, 0, Math.PI * 2);
+ctx.fill();
+
+// Đồ trang trí
+const ornaments = [
+  [260, 230, "red"],
+  [340, 240, "blue"],
+  [300, 260, "yellow"],
+  [280, 300, "pink"],
+  [320, 300, "cyan"]
+];
+
+function drawOrnaments() {
+  ornaments.forEach(o => {
+    ctx.fillStyle = Math.random() > 0.5 ? "white" : o[2];
+    ctx.beginPath();
+    ctx.arc(o[0], o[1], 8, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+setInterval(drawOrnaments, 500);
+</script>
+
+</body>
+</html>
